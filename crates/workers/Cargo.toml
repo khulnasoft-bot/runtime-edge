@@ -1,0 +1,35 @@
+[package]
+name = "workers"
+version = "0.1.0"
+authors = ["KhulnaSoft, Ltd <info@khulnasoft.com>"]
+edition = "2021"
+resolver = "2"
+description = "We'll take care of this later"
+license = "MIT"
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+deno_core.workspace = true
+deno_http.workspace = true
+deno_config.workspace = true
+
+http_utils = { version = "0.1.0", path = "../http_utils" }
+event_worker = { version = "0.1.0", path = "../event_worker" }
+
+core = { version = "0.1.0", path = "../core" }
+graph = { version = "0.1.0", path = "../graph" }
+
+anyhow.workspace = true
+uuid.workspace = true
+tokio.workspace = true
+hyper_v014.workspace = true
+serde.workspace = true
+bytes.workspace = true
+log.workspace = true
+enum-as-inner.workspace = true
+futures-util.workspace = true
+tokio-util.workspace = true
+thiserror.workspace = true
+scopeguard.workspace = true

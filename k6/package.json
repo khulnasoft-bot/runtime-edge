@@ -16,8 +16,8 @@
     "@rollup/plugin-node-resolve": "^15.2.3",
     "@types/k6": "^0.49.1",
     "@types/node": "^20.11.28",
-    "rollup-plugin-copy": "^3.5.0",
+    "rollup-plugin-copy": "^2.0.1",
     "typescript": "^5.4.2",
-    "vite": "^5.1.7"
+    "vite": "^8.4.5"
   }
 }

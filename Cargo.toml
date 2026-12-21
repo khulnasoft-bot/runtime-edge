@@ -139,6 +139,10 @@ tempfile = "3"
 # If the PR is merged upstream, remove the line below.
 deno_core = { git = "https://github.com/khulnasoft/deno_core", branch = "293-khulnasoft" }
 eszip = { git = "https://github.com/khulnasoft/eszip", branch = "fix-pub-vis-0-72-2" }
+# serde >=1.0.220 renamed `__private` to a version-suffixed module; these old
+# swc crates still reference `serde::__private`.
+swc_common = { path = "vendor/swc_common" }
+swc_config = { path = "vendor/swc_config" }
 
 [profile.dind]
 inherits = "dev"

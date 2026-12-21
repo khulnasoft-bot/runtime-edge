@@ -1,0 +1,13 @@
+[package]
+name = "eszip_shared"
+version = "0.1.0"
+authors = ["KhulnaSoft, Ltd <info@khulnasoft.com>"]
+edition = "2021"
+resolver = "2"
+license = "MIT"
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+eszip.workspace = true

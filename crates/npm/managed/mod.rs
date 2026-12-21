@@ -6,6 +6,7 @@ use std::sync::Arc;
 
 use cache::RegistryInfoDownloader;
 use cache::TarballCache;
+use core::util::http_util::HttpClientProvider;
 use deno_ast::ModuleSpecifier;
 use deno_core::anyhow::Context;
 use deno_core::error::AnyError;
@@ -24,20 +25,19 @@ use deno_npm::NpmResolutionPackage;
 use deno_npm::NpmSystemInfo;
 use deno_semver::package::PackageNv;
 use deno_semver::package::PackageReq;
-use package_json::PackageJsonInstallDepsProvider;
-use resolution::AddPkgReqsResult;
-use core::util::http_util::HttpClientProvider;
 use node::errors::PackageFolderResolveError;
 use node::errors::PackageFolderResolveErrorKind;
 use node::NodePermissions;
 use node::NpmResolver;
+use package_json::PackageJsonInstallDepsProvider;
+use resolution::AddPkgReqsResult;
 
 use crate::cache_dir::NpmCacheDir;
 use crate::{CliNpmResolver, InnerCliNpmResolverRef, NpmProcessState, NpmProcessStateKind};
-use deno_lockfile::Lockfile;
 use core::cache::common::FastInsecureHasher;
 use core::cache::CacheSetting;
 use core::util::fs::{canonicalize_path_maybe_not_exists_with_fs, dir_size};
+use deno_lockfile::Lockfile;
 
 use self::cache::NpmCache;
 use self::registry::CliNpmRegistryApi;

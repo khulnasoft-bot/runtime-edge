@@ -184,8 +184,8 @@ macro_rules! integration_test {
 pub mod __private {
     use std::future::Future;
 
-    use reqwest_v011::{Error, RequestBuilder, Response};
     use core::SharedMetricSource;
+    use reqwest_v011::{Error, RequestBuilder, Response};
     use tokio::sync::mpsc;
 
     use crate::server::ServerEvent;

@@ -10,15 +10,15 @@ use deno_fs::{FileSystem, RealFs};
 use deno_npm::NpmSystemInfo;
 use eszip::v2::{EszipV2Module, EszipV2Modules, EszipV2SourceSlot, Options, Section};
 use eszip::{EszipV2, Module, ModuleKind, ParseError};
+use eszip_shared::{
+    AsyncEszipDataRead, KHULNASOFT_ESZIP_VERSION, KHULNASOFT_ESZIP_VERSION_KEY,
+    SOURCE_CODE_ESZIP_KEY, STATIC_FILES_ESZIP_KEY, VFS_ESZIP_KEY,
+};
+use fs::{build_vfs, VfsOpts};
 use futures::future::OptionFuture;
 use futures::{AsyncReadExt, AsyncSeekExt};
 use glob::glob;
 use log::error;
-use eszip_shared::{
-    AsyncEszipDataRead, SOURCE_CODE_ESZIP_KEY, STATIC_FILES_ESZIP_KEY, KHULNASOFT_ESZIP_VERSION,
-    KHULNASOFT_ESZIP_VERSION_KEY, VFS_ESZIP_KEY,
-};
-use fs::{build_vfs, VfsOpts};
 use npm::InnerCliNpmResolverRef;
 use scopeguard::ScopeGuard;
 use serde::{Deserialize, Serialize};

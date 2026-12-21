@@ -22,16 +22,16 @@ use http_v02::{Request, Response};
 use hyper_v014::Body;
 use pin_project::pin_project;
 
-use workers::context::{
-    MainWorkerRuntimeOpts, Timing, UserWorkerRuntimeOpts, WorkerContextInitOpts, WorkerRequestMsg,
-    WorkerRuntimeOpts,
-};
 use scopeguard::ScopeGuard;
 use tokio::{
     sync::{mpsc, oneshot, Notify},
     time::timeout,
 };
 use tokio_util::sync::CancellationToken;
+use workers::context::{
+    MainWorkerRuntimeOpts, Timing, UserWorkerRuntimeOpts, WorkerContextInitOpts, WorkerRequestMsg,
+    WorkerRuntimeOpts,
+};
 
 pub struct CreateTestUserWorkerArgs(WorkerContextInitOpts, Option<SupervisorPolicy>);
 

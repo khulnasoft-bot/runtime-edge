@@ -7,6 +7,7 @@ use crate::context::{
 };
 use anyhow::Error;
 use context::SendRequestResult;
+use core::conn_sync::ConnWatcher;
 use deno_config::JsxImportSourceConfig;
 use deno_core::error::{custom_error, type_error, AnyError};
 use deno_core::futures::stream::Peekable;
@@ -18,14 +19,13 @@ use deno_core::{
 };
 use deno_http::{HttpRequestReader, HttpStreamReadResource};
 use errors::WorkerError;
+use graph::{DecoratorType, EszipPayloadKind};
 use http_utils::utils::get_upgrade_type;
 use hyper_v014::body::HttpBody;
 use hyper_v014::header::{HeaderName, HeaderValue, CONTENT_LENGTH};
 use hyper_v014::upgrade::OnUpgrade;
 use hyper_v014::{Body, Method, Request};
 use log::error;
-use core::conn_sync::ConnWatcher;
-use graph::{DecoratorType, EszipPayloadKind};
 use serde::{Deserialize, Serialize};
 use std::cell::RefCell;
 use std::collections::HashMap;

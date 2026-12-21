@@ -2,18 +2,13 @@ use crate::inspector_server::Inspector;
 use crate::rt_worker::worker_ctx::{create_worker, send_user_worker_request};
 use crate::server::ServerFlags;
 use anyhow::{anyhow, bail, Context, Error};
+use core::util::sync::AtomicFlag;
+use core::SharedMetricSource;
 use enum_as_inner::EnumAsInner;
 use event_worker::events::WorkerEventWithMetadata;
 use http_v02::Request;
 use hyper_v014::Body;
 use log::error;
-use core::util::sync::AtomicFlag;
-use core::SharedMetricSource;
-use workers::context::{
-    CreateUserWorkerResult, SendRequestResult, Timing, TimingStatus, UserWorkerMsgs,
-    UserWorkerProfile, WorkerContextInitOpts, WorkerRuntimeOpts,
-};
-use workers::errors::WorkerError;
 use std::collections::{HashMap, HashSet};
 use std::convert::Infallible;
 use std::str::FromStr;
@@ -25,6 +20,11 @@ use tokio::sync::oneshot::Sender;
 use tokio::sync::{mpsc, Notify, OwnedSemaphorePermit, Semaphore, TryAcquireError};
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
+use workers::context::{
+    CreateUserWorkerResult, SendRequestResult, Timing, TimingStatus, UserWorkerMsgs,
+    UserWorkerProfile, WorkerContextInitOpts, WorkerRuntimeOpts,
+};
+use workers::errors::WorkerError;
 
 use super::worker_ctx::TerminationToken;
 

@@ -11,8 +11,8 @@ pub mod utils;
 mod inspector_server;
 mod timeout;
 
-pub use inspector_server::InspectorOption;
 pub use graph::DecoratorType;
+pub use inspector_server::InspectorOption;
 
 #[cfg(test)]
 mod tracing;

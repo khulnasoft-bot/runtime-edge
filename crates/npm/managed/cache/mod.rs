@@ -7,6 +7,8 @@ use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use core::cache::CACHE_PERM;
+use core::util::fs::atomic_write_file_with_retries;
 use deno_ast::ModuleSpecifier;
 use deno_core::anyhow::bail;
 use deno_core::anyhow::Context;
@@ -18,8 +20,6 @@ use deno_npm::npm_rc::ResolvedNpmRc;
 use deno_npm::registry::NpmPackageInfo;
 use deno_npm::NpmPackageCacheFolderId;
 use deno_semver::package::PackageNv;
-use core::cache::CACHE_PERM;
-use core::util::fs::atomic_write_file_with_retries;
 
 use crate::cache_dir::NpmCacheDir;
 use core::cache::CacheSetting;

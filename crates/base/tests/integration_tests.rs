@@ -1,10 +1,10 @@
 #[path = "../src/utils/integration_test_helper.rs"]
 mod integration_test_helper;
 
+use graph::EszipPayloadKind;
 use http_v02 as http;
 use hyper_v014 as hyper;
 use reqwest_v011 as reqwest;
-use graph::EszipPayloadKind;
 
 use std::{
     borrow::Cow,
@@ -24,6 +24,7 @@ use base::{
     server::{ServerEvent, ServerFlags, ServerHealth, Tls},
     DecoratorType,
 };
+use core::SharedMetricSource;
 use deno_core::serde_json;
 use futures_util::{future::BoxFuture, Future, FutureExt, SinkExt, StreamExt};
 use http::{Method, Request, Response as HttpResponse, StatusCode};
@@ -35,10 +36,6 @@ use reqwest::{
     Response,
 };
 use reqwest::{Certificate, Client, RequestBuilder};
-use core::SharedMetricSource;
-use workers::context::{
-    MainWorkerRuntimeOpts, WorkerContextInitOpts, WorkerRequestMsg, WorkerRuntimeOpts,
-};
 use serde::Deserialize;
 use serial_test::serial;
 use tokio::{
@@ -55,6 +52,9 @@ use tokio_rustls::{
 use tokio_util::{compat::TokioAsyncReadCompatExt, sync::CancellationToken};
 use tungstenite::Message;
 use urlencoding::encode;
+use workers::context::{
+    MainWorkerRuntimeOpts, WorkerContextInitOpts, WorkerRequestMsg, WorkerRuntimeOpts,
+};
 
 use crate::integration_test_helper::{
     create_test_user_worker, test_user_runtime_opts, test_user_worker_pool_policy, TestBedBuilder,

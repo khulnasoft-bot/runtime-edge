@@ -5,17 +5,16 @@ use crate::rt_worker::worker_ctx::{
 use crate::rt_worker::worker_pool::WorkerPoolPolicy;
 use crate::InspectorOption;
 use anyhow::{anyhow, bail, Context, Error};
+use core::SharedMetricSource;
 use deno_config::JsxImportSourceConfig;
 use event_worker::events::WorkerEventWithMetadata;
 use futures_util::future::{poll_fn, BoxFuture};
 use futures_util::{FutureExt, Stream};
+use graph::DecoratorType;
 use hyper_v014::{server::conn::Http, service::Service, Body, Request, Response};
 use log::{debug, error, info, trace, warn};
 use rustls_pemfile::read_one_from_slice;
 use rustls_pemfile::Item;
-use core::SharedMetricSource;
-use graph::DecoratorType;
-use workers::context::{MainWorkerRuntimeOpts, WorkerRequestMsg};
 use std::future::{pending, Future};
 use std::net::IpAddr;
 use std::net::Ipv4Addr;
@@ -39,6 +38,7 @@ use tokio_rustls::rustls::ServerConfig;
 use tokio_rustls::TlsAcceptor;
 use tokio_util::sync::CancellationToken;
 use url::Url;
+use workers::context::{MainWorkerRuntimeOpts, WorkerRequestMsg};
 
 mod signal {
     pub use tokio::signal::ctrl_c;

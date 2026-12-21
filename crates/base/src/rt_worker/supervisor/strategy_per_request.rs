@@ -5,8 +5,8 @@ use std::thread::ThreadId;
 
 use event_worker::events::ShutdownReason;
 use log::error;
-use workers::context::{Timing, TimingStatus, UserWorkerMsgs};
 use tokio::time::Instant;
+use workers::context::{Timing, TimingStatus, UserWorkerMsgs};
 
 use crate::rt_worker::supervisor::{
     handle_interrupt, wait_cpu_alarm, CPUUsage, CPUUsageMetrics, IsolateInterruptData, Tokens,

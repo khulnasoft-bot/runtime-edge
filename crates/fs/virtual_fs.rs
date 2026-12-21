@@ -10,6 +10,8 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
 
+use core::util::checksum;
+use core::util::fs::canonicalize_path;
 use deno_core::anyhow::Context;
 use deno_core::error::AnyError;
 use deno_core::parking_lot::Mutex;
@@ -21,13 +23,11 @@ use deno_io;
 use deno_io::fs::FsError;
 use deno_io::fs::FsResult;
 use deno_io::fs::FsStat;
+use eszip_shared::AsyncEszipDataRead;
 use futures::future::OptionFuture;
 use rkyv::Archive;
 use rkyv::Deserialize;
 use rkyv::Serialize;
-use core::util::checksum;
-use core::util::fs::canonicalize_path;
-use eszip_shared::AsyncEszipDataRead;
 use thiserror::Error;
 
 use crate::rt::SYNC_IO_RT;

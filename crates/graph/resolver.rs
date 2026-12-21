@@ -6,6 +6,7 @@ use std::{
 
 use anyhow::{anyhow, Context};
 use async_trait::async_trait;
+use core::node::CliNodeCodeTranslator;
 use dashmap::DashSet;
 use deno_ast::MediaType;
 use deno_config::{
@@ -23,7 +24,6 @@ use deno_graph::{
 };
 use deno_npm::resolution::NpmResolutionError;
 use deno_semver::{npm::NpmPackageReqReference, package::PackageReq};
-use core::node::CliNodeCodeTranslator;
 use node::{
     errors::{ClosestPkgJsonError, UrlToNodeResolutionError},
     is_builtin_node_module, parse_npm_pkg_name, NodeModuleKind, NodeResolution, NodeResolutionMode,

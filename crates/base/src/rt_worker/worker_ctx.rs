@@ -7,6 +7,7 @@ use crate::rt_worker::worker::{Worker, WorkerHandler};
 use crate::rt_worker::worker_pool::WorkerPool;
 use anyhow::{anyhow, bail, Error};
 use base_mem_check::MemCheckState;
+use core::{MetricSource, SharedMetricSource};
 use cpu_timer::CPUTimer;
 use deno_config::JsxImportSourceConfig;
 use deno_core::{InspectorSessionProxy, LocalInspectorSession};
@@ -14,6 +15,7 @@ use event_worker::events::{
     BootEvent, ShutdownEvent, WorkerEventWithMetadata, WorkerEvents, WorkerMemoryUsed,
 };
 use futures_util::pin_mut;
+use graph::{DecoratorType, EszipPayloadKind};
 use http_utils::io::Upgraded2;
 use http_utils::utils::{emit_status_code, get_upgrade_type};
 use http_v02::StatusCode;
@@ -21,13 +23,6 @@ use hyper_v014::client::conn::http1;
 use hyper_v014::upgrade::OnUpgrade;
 use hyper_v014::{Body, Request, Response};
 use log::{debug, error};
-use core::{MetricSource, SharedMetricSource};
-use graph::{DecoratorType, EszipPayloadKind};
-use workers::context::{
-    EventWorkerRuntimeOpts, MainWorkerRuntimeOpts, Timing, UserWorkerMsgs, WorkerContextInitOpts,
-    WorkerExit, WorkerKind, WorkerRequestMsg, WorkerRuntimeOpts,
-};
-use workers::errors::WorkerError;
 use std::future::pending;
 use std::io::ErrorKind;
 use std::path::PathBuf;
@@ -41,6 +36,11 @@ use tokio::time::sleep;
 use tokio_rustls::server::TlsStream;
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
+use workers::context::{
+    EventWorkerRuntimeOpts, MainWorkerRuntimeOpts, Timing, UserWorkerMsgs, WorkerContextInitOpts,
+    WorkerExit, WorkerKind, WorkerRequestMsg, WorkerRuntimeOpts,
+};
+use workers::errors::WorkerError;
 
 use super::supervisor::{self, CPUTimerParam, CPUUsageMetrics};
 use super::worker::DuplexStreamEntry;

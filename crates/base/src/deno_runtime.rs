@@ -6,6 +6,10 @@ use crate::utils::units::{bytes_to_display, mib_to_bytes};
 use anyhow::{anyhow, bail, Context, Error};
 use base_mem_check::{MemCheckState, WorkerHeapStatistics};
 use cooked_waker::{IntoWaker, WakeRef};
+use core::conn_sync::DenoRuntimeDropToken;
+use core::http::core_http;
+use core::http_start::core_http_start;
+use core::util::sync::AtomicFlag;
 use cpu_timer::get_thread_time;
 use ctor::ctor;
 use deno_core::error::AnyError;
@@ -19,15 +23,11 @@ use deno_http::DefaultHttpPropertyExtractor;
 use deno_tls::deno_native_certs::load_native_certs;
 use deno_tls::rustls::RootCertStore;
 use deno_tls::RootCertStoreProvider;
+use fs::static_fs::StaticFs;
 use futures_util::future::poll_fn;
 use futures_util::task::AtomicWaker;
 use log::{error, trace};
 use once_cell::sync::{Lazy, OnceCell};
-use core::conn_sync::DenoRuntimeDropToken;
-use core::http::core_http;
-use core::http_start::core_http_start;
-use core::util::sync::AtomicFlag;
-use fs::static_fs::StaticFs;
 use serde::Serialize;
 use std::borrow::Cow;
 use std::collections::HashMap;
@@ -46,9 +46,6 @@ use tokio_util::sync::CancellationToken;
 use tracing::debug;
 
 use crate::snapshot;
-use event_worker::events::{EventMetadata, WorkerEventWithMetadata};
-use event_worker::js_interceptors::events_js_interceptors;
-use event_worker::user_event_worker;
 use ai::ai;
 use core::cache::CacheSetting;
 use core::cert::ValueRootCertStoreProvider;
@@ -58,6 +55,9 @@ use core::permissions::{core_permissions, Permissions};
 use core::runtime::core_runtime;
 use core::{core_main_js, MemCheckWaker};
 use env::env as env_op;
+use event_worker::events::{EventMetadata, WorkerEventWithMetadata};
+use event_worker::js_interceptors::events_js_interceptors;
+use event_worker::user_event_worker;
 use fs::file_system::DenoCompileFileSystem;
 use graph::emitter::EmitterFactory;
 use graph::import_map::load_import_map;
@@ -1061,10 +1061,6 @@ mod test {
     use deno_core::{serde_json, serde_v8, v8, FastString, ModuleCodeString, PollEventLoopOptions};
     use graph::emitter::EmitterFactory;
     use graph::{generate_binary_eszip, EszipPayloadKind};
-    use workers::context::{
-        MainWorkerRuntimeOpts, UserWorkerMsgs, UserWorkerRuntimeOpts, WorkerContextInitOpts,
-        WorkerRuntimeOpts,
-    };
     use serde::de::DeserializeOwned;
     use serde::Serialize;
     use serial_test::serial;
@@ -1079,6 +1075,10 @@ mod test {
     use tokio::sync::mpsc;
     use tokio::time::timeout;
     use url::Url;
+    use workers::context::{
+        MainWorkerRuntimeOpts, UserWorkerMsgs, UserWorkerRuntimeOpts, WorkerContextInitOpts,
+        WorkerRuntimeOpts,
+    };
 
     use super::GetRuntimeContext;
 

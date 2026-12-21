@@ -1,11 +1,11 @@
 use anyhow::{anyhow, Error};
+use core::util::sync::AtomicFlag;
+use core::{MetricSource, SharedMetricSource};
 use deno_config::JsxImportSourceConfig;
 use deno_core::FastString;
 use enum_as_inner::EnumAsInner;
 use event_worker::events::{UncaughtExceptionEvent, WorkerEventWithMetadata};
 use hyper_v014::{Body, Request, Response};
-use core::util::sync::AtomicFlag;
-use core::{MetricSource, SharedMetricSource};
 use std::path::PathBuf;
 use std::sync::atomic::AtomicUsize;
 use std::{collections::HashMap, sync::Arc};

@@ -3,6 +3,16 @@ use crate::resolver::{
     CjsResolutionStore, CliGraphResolver, CliGraphResolverOptions, CliNodeResolver,
 };
 use crate::DecoratorType;
+use core::cache::caches::Caches;
+use core::cache::deno_dir::{DenoDir, DenoDirProvider};
+use core::cache::emit::EmitCache;
+use core::cache::fc_permissions::FcPermissions;
+use core::cache::module_info::ModuleInfoCache;
+use core::cache::parsed_source::ParsedSourceCache;
+use core::cache::{CacheSetting, GlobalHttpCache, RealDenoCacheEnv};
+use core::emit::Emitter;
+use core::npm;
+use core::util::http_util::HttpClientProvider;
 use deno_ast::{EmitOptions, SourceMapOption, TranspileOptions};
 use deno_cache_dir::HttpCache;
 use deno_config::workspace::{PackageJsonDepResolution, WorkspaceResolver};
@@ -14,19 +24,9 @@ use deno_lockfile::Lockfile;
 use deno_npm::resolution::ValidSerializedNpmResolutionSnapshot;
 use eszip::deno_graph::source::Loader;
 use import_map::ImportMap;
+use node::NodeResolver;
 use npm_cache::file_fetcher::FileFetcher;
 use npm_cache::FetchCacher;
-use core::cache::caches::Caches;
-use core::cache::deno_dir::{DenoDir, DenoDirProvider};
-use core::cache::emit::EmitCache;
-use core::cache::fc_permissions::FcPermissions;
-use core::cache::module_info::ModuleInfoCache;
-use core::cache::parsed_source::ParsedSourceCache;
-use core::cache::{CacheSetting, GlobalHttpCache, RealDenoCacheEnv};
-use core::emit::Emitter;
-use core::npm;
-use core::util::http_util::HttpClientProvider;
-use node::NodeResolver;
 
 use npm::{
     create_managed_npm_resolver, CliNpmResolver, CliNpmResolverManagedCreateOptions,

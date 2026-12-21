@@ -26,9 +26,7 @@ use std::time::SystemTime;
 use core::auth_tokens::AuthTokens;
 use core::cache::fc_permissions::FcPermissions;
 use core::cache::CacheSetting;
-use core::util::http_util::{
-    CacheSemantics, FetchOnceArgs, FetchOnceResult, HttpClientProvider,
-};
+use core::util::http_util::{CacheSemantics, FetchOnceArgs, FetchOnceResult, HttpClientProvider};
 
 pub const SUPPORTED_SCHEMES: [&str; 5] = ["data", "blob", "file", "http", "https"];
 

@@ -8,13 +8,13 @@ use deno_core::v8::IsolateHandle;
 use enum_as_inner::EnumAsInner;
 use futures_util::task::AtomicWaker;
 use log::error;
-use workers::context::{Timing, UserWorkerMsgs, UserWorkerRuntimeOpts};
 use tokio::sync::{
     mpsc::{self, UnboundedReceiver},
     oneshot,
 };
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
+use workers::context::{Timing, UserWorkerMsgs, UserWorkerRuntimeOpts};
 
 use super::{worker_ctx::TerminationToken, worker_pool::SupervisorPolicy};
 

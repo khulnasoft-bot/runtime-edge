@@ -1,8 +1,8 @@
 use event_worker::events::{EventMetadata, WorkerEventWithMetadata};
-use workers::context::{UserWorkerMsgs, WorkerRuntimeOpts};
 use tokio::sync::mpsc::UnboundedSender;
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
+use workers::context::{UserWorkerMsgs, WorkerRuntimeOpts};
 
 type WorkerCoreConfig = (
     Option<Uuid>,

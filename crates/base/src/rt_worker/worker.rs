@@ -6,14 +6,13 @@ use crate::rt_worker::worker_ctx::create_supervisor;
 use crate::utils::send_event_if_event_worker_available;
 use anyhow::{anyhow, Error};
 use base_mem_check::MemCheckState;
+use core::{MetricSource, RuntimeMetricSource, WorkerMetricSource};
 use event_worker::events::{
     EventLoopCompletedEvent, EventMetadata, ShutdownEvent, ShutdownReason, UncaughtExceptionEvent,
     WorkerEventWithMetadata, WorkerEvents, WorkerMemoryUsed,
 };
 use futures_util::FutureExt;
 use log::{debug, error};
-use core::{MetricSource, RuntimeMetricSource, WorkerMetricSource};
-use workers::context::{UserWorkerMsgs, WorkerContextInitOpts, WorkerExit, WorkerExitStatus};
 use std::any::Any;
 use std::future::{pending, Future};
 use std::pin::Pin;
@@ -23,6 +22,7 @@ use tokio::sync::oneshot::{self, Receiver, Sender};
 use tokio::time::Instant;
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
+use workers::context::{UserWorkerMsgs, WorkerContextInitOpts, WorkerExit, WorkerExitStatus};
 
 use super::supervisor::CPUUsageMetrics;
 use super::worker_ctx::TerminationToken;

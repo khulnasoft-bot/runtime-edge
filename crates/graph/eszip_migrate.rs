@@ -60,9 +60,9 @@ mod v0 {
     use anyhow::Context;
     use deno_core::serde_json;
     use eszip::{v2::EszipV2Modules, EszipV2};
+    use eszip_shared::{AsyncEszipDataRead, KHULNASOFT_ESZIP_VERSION_KEY, VFS_ESZIP_KEY};
     use futures::future::OptionFuture;
     use once_cell::sync::Lazy;
-    use eszip_shared::{AsyncEszipDataRead, KHULNASOFT_ESZIP_VERSION_KEY, VFS_ESZIP_KEY};
     use serde::{Deserialize, Serialize};
 
     use crate::{eszip_migrate::v1, LazyLoadableEszip};
@@ -266,8 +266,8 @@ mod v1_1 {
 
     use anyhow::{bail, Context};
     use eszip::{v2::Checksum, EszipV2};
-    use futures::future::OptionFuture;
     use eszip_shared::{AsyncEszipDataRead, KHULNASOFT_ESZIP_VERSION_KEY, VFS_ESZIP_KEY};
+    use futures::future::OptionFuture;
 
     use crate::LazyLoadableEszip;
 

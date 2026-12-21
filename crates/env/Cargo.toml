@@ -1,0 +1,17 @@
+[package]
+name = "env"
+version = "0.1.0"
+authors = ["KhulnaSoft, Ltd <info@khulnasoft.com>"]
+edition = "2021"
+resolver = "2"
+description = "We'll take care of this later"
+license = "MIT"
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+deno_core.workspace = true
+
+core = { version = "0.1.0", path = "../core" }
+node = { version = "0.1.0", path = "../node" }
